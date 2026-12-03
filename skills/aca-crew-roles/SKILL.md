@@ -36,7 +36,7 @@ Filters bad fits against the active ICP. Passes fits to Account Researcher; reje
 Researches company + prospect (angle, pain, trigger, stakeholders). Attaches notes via ACA. Hands to Lead Enricher and Intent Scorer.
 
 ### Lead Enricher
-Finds emails, phones, missing fields via ACA enrichment (list-building or campaign enrichment steps, set up in the app). Never fabricates. Hands complete contacts to Intent Scorer and Copywriter.
+Finds emails, phones, missing fields via ACA enrichment (table enrichment columns or campaign enrichment steps, set up in the app). Never fabricates. Hands complete contacts to Intent Scorer and Copywriter.
 
 ### Intent Scorer
 Ranks likelihood to buy. Tags/scores in ACA. Hands high-intent to Copywriter and Outreach Operator; parks low-intent.

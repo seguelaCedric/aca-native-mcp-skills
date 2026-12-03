@@ -18,7 +18,7 @@
 
 From Claude: check your workspace and what to do next, define your offer and ICP, search your contacts, build lead lists, draft LinkedIn campaigns and lead magnets, read campaign results, triage replies, write sequences and copy, and plan and generate content.
 
-In the ACA app (Claude gives you the exact link): connect LinkedIn accounts and mailboxes, find new prospects in ACA's lead database or import them, build and enroll email sequences, activate campaigns, and run autopilots. Nothing goes live or spends credits without your approval.
+In the ACA app (Claude gives you the exact link): connect LinkedIn accounts and mailboxes, find new prospects with Tables people search or import them, build and enroll email sequences, activate campaigns, and run autopilots. Nothing goes live or spends credits without your approval.
 
 ## Get started in 2 minutes
 
@@ -59,7 +59,7 @@ In practical terms, ACA is a CRM, lead-list engine, outreach campaign builder, e
 ## What You Can Do With These Skills
 
 - Launch outbound campaigns from a plain-English brief.
-- Build lead lists from ACA's native lead pool, LinkedIn imports, and account constraints.
+- Build lead lists from Tables people search, LinkedIn imports, and account constraints.
 - Grade and segment lists before sending.
 - Create LinkedIn, email, and multi-channel ACA campaigns.
 - Audit sender health and deliverability before launch.
@@ -94,7 +94,7 @@ These skills are chained. Each skill includes upstream/downstream rules and a ha
 
 ### Audience Building
 
-- `aca-find-leads` - search the ACA lead pool first, then optionally import from LinkedIn
+- `aca-find-leads` - search people in Tables first, then optionally import from LinkedIn
 - `aca-lead-quality` - grade a lead list, segment it, and create campaign-ready sublists
 - `aca-local-business-leads` - build geo/vertical local business lists from ACA-native lead sources
 - `aca-lookalike-leads` - clone the shape of a winning list or customer segment

@@ -1,6 +1,6 @@
 ---
 name: aca-local-business-leads
-description: "Build local business lead lists in ACA by geography, vertical, SIC code, company keyword, size, and owner/manager seniority. Use for plumbers, roofers, med spas, dentists, contractors, agencies, restaurants, and other local niches."
+description: "Build local business lead lists in ACA by geography, vertical, industry, company keyword, size, and owner/manager seniority. Use for plumbers, roofers, med spas, dentists, contractors, agencies, restaurants, and other local niches."
 license: MIT
 compatibility: Requires the ACA connector (OAuth sign-in, no API key).
 metadata:
@@ -16,9 +16,9 @@ Define a tight local-niche audience, send the user to ACA to build it, then veri
 ## Rules
 
 - Always include geography.
-- Prefer SIC codes for known local verticals; add keywords for niches SIC lumps together (for example "med spa" inside a broader health category).
+- Use the industry filter for known local verticals; add keywords (services, website mentions) for niches an industry lumps together (for example "med spa" inside a broader health category).
 - Never invent businesses, owners, emails, or counts.
-- The connector cannot search ACA's lead database or run imports. Write the spec in chat, then send the user to `/list-building` or `/leads/import`.
+- The connector cannot run searches or imports. Write the spec in chat, then send the user to Tables search (`/tables/new/people` or `/tables/new/companies`) or `/leads/import`.
 - Ask before creating lists or adding contacts.
 - Segment by channel readiness after the list is built.
 - If a tool result includes `plan_note` or `plan.limitation`, relay it as a plain fact. Never promote plans, pricing, or upgrades.
@@ -37,8 +37,8 @@ Ask once for anything missing: vertical, city/state/country (or radius), owner o
 
 ```text
 Local spec: {vertical} in {geo}
-Where: /list-building (database) | /leads/import (LinkedIn or CSV)
-SIC codes / keywords: {codes, keywords}
+Where: /tables/new/people or /tables/new/companies (Tables search) | /leads/import (Apify, LinkedIn or CSV)
+Industry / keywords: {industries, services, website words}
 Geography: {country, state, city}
 Roles: {owner, founder, general manager, practice manager}
 Company size: {employees range}
@@ -47,7 +47,7 @@ Exclude: {franchises, chains, national brands, keywords}
 Target count: {n}
 ```
 
-Start at `/list-building`. If the database is thin for that niche or geography, suggest a LinkedIn search import or a CSV the user already has at `/leads/import`. If the user pastes businesses in chat, confirm the fields and add them with `bulk_create_contacts` (100 per call) after approval.
+Start with Tables search: `/tables/new/people` with owner or manager titles, or `/tables/new/companies` when the user wants the businesses first. Preview is free; the user builds a table, then uses **Add to list…** on it to put the picked rows into People and a lead list (the connector reads lead lists, not tables). Tables search runs on the workspace's own data provider key (QuickEnrich, GetLeads or BlitzAPI, added in Settings > API keys). If the search is thin for that niche or geography, suggest an Apify leads import, a LinkedIn search import, or a CSV the user already has at `/leads/import`. If the user pastes businesses in chat, confirm the fields and add them with `bulk_create_contacts` (100 per call) after approval.
 
 ### 4. Verify and split by channel
 
@@ -57,7 +57,7 @@ When the user says the list is built, find it with `list_lead_lists` and check i
 
 ```text
 Local list: {vertical} in {geo}
-Source: {database search / LinkedIn import / CSV / pasted}
+Source: {Tables search / Apify import / LinkedIn import / CSV / pasted}
 Built list: {list_id, count | pending}
 Channel readiness (sample): {email x/n, phone x/n, LinkedIn x/n}
 Next: aca-lead-quality
@@ -99,5 +99,6 @@ Carry forward: {workspace, local spec, lead_list_id, approvals, constraints}
 
 ## ACA app pages
 
-- Database search: `https://www.automatedclientacquisition.com/list-building`
+- People search: `https://www.automatedclientacquisition.com/tables/new/people`
+- Company search: `https://www.automatedclientacquisition.com/tables/new/companies`
 - LinkedIn or CSV import: `https://www.automatedclientacquisition.com/leads/import`

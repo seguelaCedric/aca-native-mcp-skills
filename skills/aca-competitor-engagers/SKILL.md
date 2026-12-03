@@ -37,13 +37,13 @@ Ask for competitor names, category terms, geography, target roles, and exclusion
 Offer the paths that fit, in order of precision:
 
 - **Engagers on a competitor post or page**: the user brings the post or page URL to `/leads/import` and runs a LinkedIn import.
-- **People at companies using the competitor**: a database search at `/list-building` with the competitor or tool name as a keyword plus role and size filters.
-- **Category audience**: a database search or LinkedIn search import using category keywords ("CRM for agencies", "cold email tool") plus roles.
+- **People at companies using the competitor**: a Tables people search at `/tables/new/people` with the tool under "Uses technology" (or the competitor's name as a keyword) plus job title and size filters, then **Add to list…** on the table.
+- **Category audience**: a Tables search or LinkedIn search import using category keywords ("CRM for agencies", "cold email tool") plus roles.
 
 ```text
 Competitor audience spec: {list name}
 Path: {engager import | tool users | category audience}
-Where: /leads/import | /list-building
+Where: /leads/import | /tables/new/people
 Competitors / category terms: {terms}
 Roles: {titles}
 Geography / size: {filters}
@@ -109,4 +109,4 @@ Carry forward: {workspace, audience spec, angle, lead_list_id, approvals, constr
 ## ACA app pages
 
 - LinkedIn import (post engagers, searches): `https://www.automatedclientacquisition.com/leads/import`
-- Database search: `https://www.automatedclientacquisition.com/list-building`
+- People search: `https://www.automatedclientacquisition.com/tables/new/people`

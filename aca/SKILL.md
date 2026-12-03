@@ -33,7 +33,7 @@ ACA (Automated Client Acquisition) is one platform for outbound and inbound clie
 
 From this assistant (through the connector): see your workspace status, search your contacts, build lead lists, draft LinkedIn campaigns and lead magnets, read campaign results, triage replies, and plan and generate content.
 
-In the ACA app: connect LinkedIn accounts and mailboxes, find new prospects in ACA's lead database and imports, build and enroll email sequences, activate campaigns, and run autopilots. The assistant gives you the exact link when a step needs the app.
+In the ACA app: connect LinkedIn accounts and mailboxes, find new prospects with Tables people search and imports, build and enroll email sequences, activate campaigns, and run autopilots. The assistant gives you the exact link when a step needs the app.
 
 ### 3. Their workspace, if connected
 

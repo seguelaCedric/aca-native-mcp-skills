@@ -26,7 +26,7 @@ Fence that follows: reading / researching / drafting can run; sending / publishi
 2. **Signal Hunter**: find real buying intent (funding, hiring, competitor engagement, launches, leadership moves)
 3. **ICP Analyst**: filter bad fits against the active ICP
 4. **Account Researcher**: company + prospect angle, pain, trigger, stakeholders
-5. **Lead Enricher**: emails, phones, missing fields (never invent contacts; enrichment runs in ACA at /list-building or as campaign steps)
+5. **Lead Enricher**: emails, phones, missing fields (never invent contacts; enrichment runs in ACA as table columns at /tables or as campaign steps)
 6. **Intent Scorer**: rank likelihood to buy; park low-intent
 7. **LinkedIn Copywriter**: personalised messages from research + score
 8. **Outreach Operator**: launch/manage campaigns in ACA (confirm before large activations)

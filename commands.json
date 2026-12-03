@@ -20,7 +20,7 @@
           ],
           "appPages": [
             "https://www.automatedclientacquisition.com/assets?tab=products",
-            "https://www.automatedclientacquisition.com/list-building",
+            "https://www.automatedclientacquisition.com/tables/new/people",
             "https://www.automatedclientacquisition.com/leads/import",
             "https://www.automatedclientacquisition.com/accounts",
             "https://www.automatedclientacquisition.com/email/mailboxes"
@@ -114,7 +114,8 @@
             "add_contacts_to_list"
           ],
           "appPages": [
-            "https://www.automatedclientacquisition.com/list-building",
+            "https://www.automatedclientacquisition.com/tables/new/people",
+            "https://www.automatedclientacquisition.com/tables/new/companies",
             "https://www.automatedclientacquisition.com/leads/import",
             "https://www.automatedclientacquisition.com/leads/lists"
           ]
@@ -135,14 +136,14 @@
             "get_campaign_metrics"
           ],
           "appPages": [
-            "https://www.automatedclientacquisition.com/list-building",
+            "https://www.automatedclientacquisition.com/tables/new/people",
             "https://www.automatedclientacquisition.com/leads/import"
           ]
         },
         {
           "command": "/aca-local-business-leads",
           "summary": "local businesses by category and area",
-          "description": "Build local business lead lists in ACA by geography, vertical, SIC code, company keyword, size, and owner/manager seniority.",
+          "description": "Build local business lead lists in ACA by geography, vertical, industry, company keyword, size, and owner/manager seniority.",
           "tools": [
             "get_started",
             "get_workspace",
@@ -151,7 +152,8 @@
             "bulk_create_contacts"
           ],
           "appPages": [
-            "https://www.automatedclientacquisition.com/list-building",
+            "https://www.automatedclientacquisition.com/tables/new/people",
+            "https://www.automatedclientacquisition.com/tables/new/companies",
             "https://www.automatedclientacquisition.com/leads/import"
           ]
         },
@@ -168,7 +170,7 @@
           ],
           "appPages": [
             "https://www.automatedclientacquisition.com/leads/import",
-            "https://www.automatedclientacquisition.com/list-building"
+            "https://www.automatedclientacquisition.com/tables/new/people"
           ]
         },
         {
@@ -187,7 +189,7 @@
             "add_contacts_to_list"
           ],
           "appPages": [
-            "https://www.automatedclientacquisition.com/list-building",
+            "https://www.automatedclientacquisition.com/tables/new/people",
             "https://www.automatedclientacquisition.com/leads/import"
           ]
         },
@@ -617,7 +619,7 @@
           ],
           "appPages": [
             "https://www.automatedclientacquisition.com/assets?tab=products",
-            "https://www.automatedclientacquisition.com/list-building",
+            "https://www.automatedclientacquisition.com/tables/new/people",
             "https://www.automatedclientacquisition.com/leads/import",
             "https://www.automatedclientacquisition.com/leads/lists",
             "https://www.automatedclientacquisition.com/email/sequences",

@@ -40,7 +40,7 @@ App base URL: `https://www.automatedclientacquisition.com`
 | Add people the user provides | `create_lead`, `bulk_create_leads` | `create_contact`, `bulk_create_contacts` (≤100, user-supplied data only) |
 | Tags, notes, stage | tag add/remove, `add_contact_note`, pipelines | `list_tags`; `update_contact` (replaces the whole `tags` array, so read first); `list_pipeline_stages` then `update_contact_stage`; notes at `/contacts/{id}` |
 | Lead lists | list/get/create/add | `list_lead_lists`, `get_lead_list`, `create_lead_list`, `add_contacts_to_list`. Edit/remove/delete at `/leads/lists` |
-| Discover new prospects | lead pool search/build, LinkedIn and Apify imports and their jobs, lead processing setup | Help define criteria in chat; user runs it at `/list-building` (database search) or `/leads/import` (LinkedIn/CSV). Then `search_contacts` / `list_lead_lists` to pick up results |
+| Discover new prospects | people and company search, LinkedIn and Apify imports and their jobs, lead processing setup | Help define criteria in chat; user runs it at `/tables/new/people` (Tables search) or `/leads/import` (LinkedIn/CSV). Then `search_contacts` / `list_lead_lists` to pick up results |
 | Email sequences | list/get | `list_sequences`, `get_sequence` |
 | Write/edit/enroll sequences | create/update/duplicate/toggle sequences, enrollments, `enroll_leads` | Write the copy in chat; user builds and enrolls at `/email/sequences` |
 | LinkedIn campaigns | `list_campaigns`, `get_campaign` | Same, plus `get_campaign_metrics` |

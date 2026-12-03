@@ -17,9 +17,9 @@ ACA stores prospects as contacts grouped into lead lists. This skill turns a bri
 
 - Use the ACA connector only. Never ask for LinkedIn, Apify, Prospeo, or other provider API keys; ACA owns those integrations.
 - Never invent people, emails, companies, or counts. Prospects come from ACA searches the user runs, or from data the user pastes.
-- The connector cannot search ACA's lead database or run LinkedIn imports. Define the criteria in chat, then send the user to `/list-building` (database search) or `/leads/import` (LinkedIn search URL or CSV).
+- The connector cannot run people searches or imports. Define the criteria in chat, then send the user to Tables people search at `/tables/new/people` or to `/leads/import` (LinkedIn search URL, Apify, or CSV).
 - Ask before any write: creating a list, adding contacts, or adding pasted people.
-- If a brief is too broad, narrow by industry or SIC category, keyword, geography, company size, seniority, email status, or LinkedIn presence.
+- If a brief is too broad, narrow by job title, industry, keyword, geography, company size, revenue, technology used, or whether an email or phone is on file.
 - If a tool result includes `plan_note` or `plan.limitation`, relay it as a plain fact. Never promote plans, pricing, or upgrades.
 
 ## Workflow
@@ -35,7 +35,7 @@ Check whether a suitable list already exists with `list_lead_lists`, and whether
 If the brief is vague, ask one short question. Extract:
 
 - Buyer role and seniority
-- Industry or SIC category
+- Industry or keywords
 - Geography
 - Company size
 - Desired count
@@ -50,9 +50,9 @@ Produce a precise spec the user can enter in ACA:
 
 ```text
 Search spec: {list name, e.g. "US HVAC Owners - May 2026"}
-Where: /list-building (database) | /leads/import (LinkedIn)
+Where: /tables/new/people (Tables search) | /leads/import (LinkedIn)
 Roles / seniority: {titles, seniority levels}
-Industry: {SIC codes or keywords}
+Industry: {industries or keywords}
 Geography: {country / state / city}
 Company size: {min-max employees}
 Channel requirements: {has email, email status, has LinkedIn, has phone}
@@ -62,15 +62,15 @@ Target count: {n}
 
 Pick the source:
 
-- **Database search at `/list-building`** first. It is the fastest route for most B2B and local briefs.
-- **LinkedIn import at `/leads/import`** when the database is thin, the user wants LinkedIn-first outreach, or the brief depends on LinkedIn-only filters. Describe the LinkedIn or Sales Navigator search to build (keywords, title, geography, industry, company headcount), and remind the user to check for an already running import before starting another.
+- **Tables people search at `/tables/new/people`** first. The user describes the audience in a sentence or sets filters (job title, industry, employees, revenue, location, technology, has email or phone). Preview is free; the user builds a table, then uses **Add to list…** on it to put the picked rows into People and a lead list (the connector reads lead lists, not tables). Tables search runs on the workspace's own data provider key (QuickEnrich, GetLeads or BlitzAPI, added in Settings > API keys). For account-first briefs, `/tables/new/companies` finds the companies first.
+- **LinkedIn import at `/leads/import`** when the search comes back thin, the user wants LinkedIn-first outreach, or the brief depends on LinkedIn-only filters. Describe the LinkedIn or Sales Navigator search to build (keywords, title, geography, industry, company headcount), and remind the user to check for an already running import before starting another.
 - **CSV at `/leads/import`** when the user has a file.
 
 If the user pastes people directly in chat (names, companies, emails, LinkedIn URLs), confirm the count and fields, then add them with `bulk_create_contacts` (100 per call) after approval. Never fill in missing fields yourself.
 
 ### 4. Pick up the results
 
-When the user says the build or import is done, call `list_lead_lists` to find the new list, then `get_lead_list` to confirm size and sample rows. If contacts were imported without a list, find them with `search_contacts`, then offer to `create_lead_list` and `add_contacts_to_list`.
+When the user says the build or import is done (for a table, after **Add to list…**), call `list_lead_lists` to find the new list, then `get_lead_list` to confirm size and sample rows. If contacts were imported without a list, find them with `search_contacts`, then offer to `create_lead_list` and `add_contacts_to_list`.
 
 Compare the sample against the spec. If titles, geography, or size drift, tighten the spec and send the user back to the same page.
 
@@ -83,7 +83,7 @@ If the list needs grading or cleanup, route to `aca-lead-quality`. If it is alre
 ```text
 Lead list: {list_name}
 List ID: {list_id}
-Source: {ACA database search / LinkedIn import / CSV / pasted}
+Source: {Tables people search / LinkedIn import / CSV / pasted}
 Contacts: {count from get_lead_list}
 Sample:
 - {name} - {title}, {company}
@@ -136,6 +136,7 @@ Carry forward: {workspace, search spec, lead_list_id, approvals, constraints}
 
 ## ACA app pages
 
-- Database search: `https://www.automatedclientacquisition.com/list-building`
+- People search: `https://www.automatedclientacquisition.com/tables/new/people`
+- Company search: `https://www.automatedclientacquisition.com/tables/new/companies`
 - LinkedIn or CSV import: `https://www.automatedclientacquisition.com/leads/import`
 - Lead lists: `https://www.automatedclientacquisition.com/leads/lists`

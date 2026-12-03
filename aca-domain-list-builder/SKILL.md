@@ -17,7 +17,7 @@ Turn a target account list into a usable lead list: first by collecting contacts
 
 - If the user provides domains, never invent contacts at those domains.
 - Search existing ACA contacts first, then source what is missing.
-- The connector cannot search ACA's lead database or run imports. Write the spec for the missing accounts and send the user to `/list-building` or `/leads/import`.
+- The connector cannot run searches or imports. Write the spec for the missing accounts and send the user to Tables people search (`/tables/new/people`, filtered by domain) or `/leads/import`.
 - Ask before creating lists or adding contacts.
 - Keep source notes so the list's origin is clear (list name and description).
 - If a tool result includes `plan_note` or `plan.limitation`, relay it as a plain fact. Never promote plans, pricing, or upgrades.
@@ -48,7 +48,7 @@ For gap accounts, write a spec:
 
 ```text
 Account sourcing spec: {list name}
-Where: /list-building (database) | /leads/import (LinkedIn or CSV)
+Where: /tables/new/people (domain filter) | /leads/import (LinkedIn or CSV)
 Companies / domains: {gap accounts}
 Roles: {titles, seniority}
 Contacts per account: {n}
@@ -109,5 +109,5 @@ Carry forward: {workspace, account table, gap accounts, lead_list_id, approvals,
 
 ## ACA app pages
 
-- Database search: `https://www.automatedclientacquisition.com/list-building`
+- People search: `https://www.automatedclientacquisition.com/tables/new/people`
 - LinkedIn or CSV import: `https://www.automatedclientacquisition.com/leads/import`

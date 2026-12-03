@@ -17,7 +17,7 @@ Use an existing winning segment in ACA to define a new prospect audience. The co
 
 - Use the ACA connector only. Never invent people, companies, or counts.
 - Derive traits only from data ACA returns or the user provides. State which traits are copied and which are excluded.
-- The connector cannot search ACA's lead database or run imports. Turn the traits into a search spec, then send the user to `/list-building` or `/leads/import`.
+- The connector cannot run searches or imports. Turn the traits into a search spec, then send the user to Tables people search (`/tables/new/people`) or `/leads/import`.
 - Ask before creating lists or adding contacts.
 - If a tool result includes `plan_note` or `plan.limitation`, relay it as a plain fact. Never promote plans, pricing, or upgrades.
 
@@ -53,13 +53,13 @@ Separate **copied traits** (shared by most of the seed) from **excluded traits**
 ```text
 Lookalike spec: {list name}
 Seed: {list or segment, n contacts}
-Where: /list-building (database) | /leads/import (LinkedIn)
+Where: /tables/new/people (Tables search) | /leads/import (LinkedIn)
 Copied traits: {roles, seniority, industry, geo, size, channel}
 Excluded: {traits, existing customers, seed companies}
 Target count: {n}
 ```
 
-Send the user to `/list-building` first; use `/leads/import` with a LinkedIn search when the database is thin or the seed is LinkedIn-native. Remind them to exclude seed companies so the new list is net new.
+Send the user to `/tables/new/people` first. Preview is free; the user builds a table, then uses **Add to list…** on it to put the picked rows into People and a lead list (the connector reads lead lists, not tables). Use `/leads/import` with a LinkedIn search when the search comes back thin or the seed is LinkedIn-native. Remind them to exclude seed companies (the company name filter takes exclusions) so the new list is net new.
 
 ### 5. Pick up and verify
 
@@ -115,5 +115,5 @@ Carry forward: {workspace, seed lead_list_id or campaign_id, lookalike spec, new
 
 ## ACA app pages
 
-- Database search: `https://www.automatedclientacquisition.com/list-building`
+- People search: `https://www.automatedclientacquisition.com/tables/new/people`
 - LinkedIn or CSV import: `https://www.automatedclientacquisition.com/leads/import`

@@ -48,7 +48,7 @@ Price / offer shape: {if given}
 ```text
 ICP: {name}
 Titles / seniority: {list}
-Industry: {SIC or keywords}
+Industry: {industries or keywords}
 Geography: {list}
 Company size: {employee range}
 Pains: {top 3}

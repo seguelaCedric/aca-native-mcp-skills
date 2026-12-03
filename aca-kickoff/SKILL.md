@@ -48,7 +48,7 @@ Ask only for what ACA does not already show, in one short message:
 Work the first item in `next_steps`, in this order of priority:
 
 - **`define_offer_and_icp`**: draft a one-paragraph offer and a short ICP (titles, company size, industry, geography, disqualifiers, pains). Show it in chat. The user saves it in ACA at `/assets?tab=products` and `/assets?tab=icps`.
-- **`add_prospects`**: if the user pastes or uploads people they already have, confirm the count and fields, then add them with `bulk_create_contacts` (100 per call). To find new prospects, help write the search criteria, then send them to `/list-building` or `/leads/import`. Never generate contacts yourself.
+- **`add_prospects`**: if the user pastes or uploads people they already have, confirm the count and fields, then add them with `bulk_create_contacts` (100 per call). To find new prospects, help write the search criteria, then send them to Tables people search at `/tables/new/people` or to `/leads/import`. Never generate contacts yourself.
 - **`create_lead_list`**: propose a list name and purpose, then `create_lead_list` and `add_contacts_to_list` after the user approves.
 - **`connect_sender`**: explain that ACA sends from the user's own LinkedIn account or mailbox, connected at `/accounts` or `/email/mailboxes`.
 - **`draft_campaign`**: hand off to `aca-launch-outreach`.
@@ -122,5 +122,5 @@ Carry forward: {workspace, stage, lead_list_id, campaign_id, approvals, constrai
 ## ACA app pages
 
 - Offer and ICP: `https://www.automatedclientacquisition.com/assets?tab=products`, `?tab=icps`
-- Find prospects: `https://www.automatedclientacquisition.com/list-building`, `/leads/import`
+- Find prospects: `https://www.automatedclientacquisition.com/tables/new/people`, `/leads/import`
 - Connect senders: `https://www.automatedclientacquisition.com/accounts`, `/email/mailboxes`

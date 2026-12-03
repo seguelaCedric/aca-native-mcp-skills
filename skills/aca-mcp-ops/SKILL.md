@@ -50,7 +50,7 @@ One agent, one job, narrow scope. Prefer deterministic tool calls for structured
 Do the thinking in chat, then give the exact page. Never say an app-only action happened.
 
 - Offer, ICP, brand voice: `/assets?tab=products`, `/assets?tab=icps`, `/assets?tab=brands`; strategy notes at `/assets?tab=strategies`
-- Finding new prospects: `/list-building` (database search) or `/leads/import` (LinkedIn, CSV)
+- Finding new prospects: `/tables/new/people` (Tables people search) or `/leads/import` (LinkedIn, Apify, CSV)
 - Editing or removing list members, deleting lists: `/leads/lists`
 - Contact notes: `/contacts/{id}`
 - Writing, enrolling, pausing email sequences: `/email/sequences`
@@ -92,7 +92,7 @@ In a multi-agent crew, follow `aca-crew-handoff` and keep ACA as the system of r
 ## ACA app pages
 
 - Assets: `https://www.automatedclientacquisition.com/assets?tab=products`, `?tab=icps`, `?tab=brands`, `?tab=strategies`
-- Prospects: `https://www.automatedclientacquisition.com/list-building`, `/leads/import`, `/leads/lists`
+- Prospects: `https://www.automatedclientacquisition.com/tables/new/people`, `/leads/import`, `/leads/lists`
 - Sequences and campaigns: `https://www.automatedclientacquisition.com/email/sequences`, `/campaigns/{id}`
 - Inbox: `https://www.automatedclientacquisition.com/inbox`
 - Senders: `https://www.automatedclientacquisition.com/accounts`, `/email/mailboxes`, `/email/analytics`
